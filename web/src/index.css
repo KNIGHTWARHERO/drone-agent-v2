@@ -1,0 +1,5 @@
+@import "tailwindcss";
+body{font-family:Archivo,sans-serif;background:#eef2f3;color:#0f2a3a}
+body{background-image:linear-gradient(#0f2a3a0f 1px,transparent 1px),linear-gradient(90deg,#0f2a3a0f 1px,transparent 1px);background-size:40px 40px}
+label.bg-orange-600{background-image:linear-gradient(110deg,transparent 40%,#ffffff66 50%,transparent 60%);background-size:250% 100%;animation:shine 3s linear infinite;transition:transform .15s}label.bg-orange-600:hover{transform:scale(1.05)}@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}@media(prefers-reduced-motion:reduce){label.bg-orange-600{animation:none}}
+html{scroll-behavior:smooth}h1{background:linear-gradient(90deg,#0f2a3a,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}section .shadow{transition:transform .2s,box-shadow .2s}section .shadow:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0f2a3a26}
