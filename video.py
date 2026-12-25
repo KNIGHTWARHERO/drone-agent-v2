@@ -7,7 +7,7 @@ CLASSES = {0:"person",1:"bicycle",2:"car",3:"motorcycle",5:"bus",7:"truck",16:"d
 @lru_cache
 def model():
     from ultralytics import YOLO
-    return YOLO("yolo11s.pt")
+    return YOLO("yolo11m.pt")
 
 def events(obs, start, loiter=10):
     """obs: (seconds, track_id, label) -> logs, alerts, index"""
@@ -40,7 +40,7 @@ def analyse(path, start=datetime(2026,12,25,0,0), fps=5, max_sec=60):
         ok, img = cap.read()
         if not ok: break
         if n % step == 0:
-            r = m.track(img, persist=True, tracker="bytetrack.yaml", classes=list(CLASSES), imgsz=960, conf=0.2, verbose=False)[0]
+            r = m.track(img, persist=True, tracker="bytetrack.yaml", classes=list(CLASSES), imgsz=1280, conf=0.12, verbose=False)[0]
             if r.boxes.id is not None:
                 ids = r.boxes.id.int().tolist()
                 obs += [(n/src, i, CLASSES[c], ("gate","driveway","garage")[min(2, int(x*3/img.shape[1]))]) for i, c, x in zip(ids, r.boxes.cls.int().tolist(), r.boxes.xywh[:,0].tolist())]

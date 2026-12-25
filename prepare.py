@@ -8,7 +8,7 @@ VIDEO_PATHS = [
     pathlib.Path(r"D:\12329614-hd_1080_1920_60fps.mp4")
 ]
 
-for path in VIDEO_PATHS:
+for path in sorted(pathlib.Path("web/public/demo").glob("clip*.mp4")):
     cap = cv2.VideoCapture(str(path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
     w, h = int(cap.get(3)), int(cap.get(4))
@@ -19,7 +19,7 @@ for path in VIDEO_PATHS:
         if not ok:
             break
         if n % step == 0:
-            r = model.track(img, persist=True, classes=list(video.CLASSES), imgsz=960, conf=0.2, verbose=False)[0]
+            r = model.track(img, persist=True, classes=list(video.CLASSES), imgsz=1280, conf=0.12, verbose=False)[0]
             boxes = []
             if r.boxes.id is not None:
                 for i, c, b in zip(r.boxes.id.int().tolist(), r.boxes.cls.int().tolist(), r.boxes.xyxy.tolist()):
