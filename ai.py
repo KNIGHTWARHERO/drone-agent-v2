@@ -13,9 +13,11 @@ def call(parts, model):
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps({"contents":[{"parts":parts}]}).encode(),
-        headers={"Content-Type":"application/json", "x-goog-api-key":os.environ["GEMINI_API_KEY"]})
+        headers={"Content-Type":"application/json", "x-goog-api-key":load_key()})
     with urllib.request.urlopen(req, timeout=90) as res:
         out = json.load(res)
+    if "candidates" not in out:
+        raise RuntimeError("Gemini returned no answer")
     return "".join(p.get("text","") for p in out["candidates"][0]["content"]["parts"])
 
 @router.post("/api/ai")
@@ -42,3 +44,16 @@ def gemini(parts):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 503) or i == len(models) - 1:
                 raise
+
+def load_key():
+    import pathlib
+    key = os.getenv("GEMINI_API_KEY", "")
+    env = pathlib.Path(__file__).with_name(".env")
+    if env.exists():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "GEMINI_API_KEY":
+                key = value.strip().strip("\"'")
+    if not key:
+        raise KeyError("GEMINI_API_KEY")
+    return key
