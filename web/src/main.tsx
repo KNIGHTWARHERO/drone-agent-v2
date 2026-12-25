@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import "./index.css";
 import { Demo } from "./Demo";
-import { Demo } from "./Demo";
 import { Live, Nav } from "./Live";
 import { AI } from "./AI";
 import { Overview } from "./Overview";
@@ -41,7 +40,7 @@ function App() {
 
   return (
     <main className="pb-20">
-      <Nav /><Demo onData={setData} /><Demo onData={setData} /><ContainerScroll titleComponent={<>
+      <Nav /><Demo onData={setData} /><ContainerScroll titleComponent={<>
         <h1 className="text-4xl font-extrabold md:text-6xl">Your property, watched and explained</h1>
         <p className="mt-4 text-lg">Upload drone footage to see what was there, when, and what needs attention.</p>
         <label className="mt-6 inline-block cursor-pointer rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white focus-within:ring-4">
